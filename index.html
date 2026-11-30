@@ -9,15 +9,14 @@
     <h1>你好，欢迎来到我的网页</h1>
     <p>这是网页中的一段文字。</p >
 
-    <button onclick='sayhello();changeMessage()'>打招呼</button>
+    <button onclick='changeMessage()'>打招呼</button>
 
     <script>
         let clickCount=0
-        function changeMessage(){
-            clickCount = clickCount + 1
-        }
         
         function sayhello(){
+            clickCount = clickCount + 1
+                
             if (clickCount % 2==1){
             document.getElementByld('hello').textContent = 
                 '你好！哈哈。'
