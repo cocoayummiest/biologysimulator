@@ -1,8 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <title>我的网页</title>
+    
+    <style>
+        #box {
+            position: fixed;
+            top: 20px;
+            right: -300px;
+
+            width: 240px;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px #00000033;
+
+            transition: right 0.4s ease;
+        }
+
+        #box.show {
+            right: 20px;
+        }
+    </style>
+    
 </head>
 <body>
     <div id="hello"></div>
@@ -10,6 +33,9 @@
     <p>这是网页中的一段文字。</p >
 
     <button onclick="sayhello()">打招呼</button>
+    <button onclick="showBox()">打开提示</button>
+
+    <div id="box">哈哈，这里变成大老王模拟器了。。</div>
 
     <script>
         let clickCount=0
@@ -24,6 +50,11 @@
             document.getElementById("hello").textContent = 
                 "你好！哈哈哈。"
             }
+        }
+        
+        function showBox() {
+            const box = document.getElementById("box");
+            box.classList.add("show");
         }
     </script>
 </body>
