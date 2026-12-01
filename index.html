@@ -55,6 +55,15 @@
         function showBox() {
             const box = document.getElementById("box");
             box.classList.add("show");
+
+            setTimeout(function () {
+                box.classList.remove("show");
+            }, 5000);
+        }
+
+        function hideBox() {
+            const box = document.getElementById("box");
+            box.classList.remove("show");
         }
     </script>
 </body>
