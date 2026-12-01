@@ -52,18 +52,24 @@
             }
         }
         
+        let timer = null;
+
         function showBox() {
-            const box = document.getElementById("box");
-            box.classList.add("show");
-
-            setTimeout(function () {
-                box.classList.remove("show");
-            }, 5000);
+            const box = document.getElementById("box")
+            box.classList.add("show")
+    
+            clearTimeout(timer)
+    
+            timer = setTimeout(function () {
+                box.classList.remove("show")
+            }, 5000)
         }
-
+    
         function hideBox() {
-            const box = document.getElementById("box");
-            box.classList.remove("show");
+            const box = document.getElementById("box")
+            box.classList.remove("show")
+    
+            clearTimeout(timer)
         }
     </script>
 </body>
