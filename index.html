@@ -128,8 +128,10 @@
     <script>
         window.onload = function () {
             const start = document.getElementById("startScreen");
-            start.style.display = "block";
-            start.classList.add("show");
+            start.style.display = "flex";
+            requestAnimationFrame(function () {
+                start.classList.add("show");
+            });
         };
 
         function startGame() {
@@ -155,12 +157,12 @@
             document.getElementById("gameScreen").style.display = "none";
 
             const start = document.getElementById("startScreen");
-            start.style.display = "block";
-
-            void start.offsetWidth;
-
             start.classList.remove("show");
-            start.classList.add("show");
+            start.style.display = "flex";
+
+            requestAnimationFrame(function () {
+                start.classList.add("show");
+            });
         }
 
         
