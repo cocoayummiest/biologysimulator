@@ -141,9 +141,16 @@
         }
         
          function backToStart() {
-            document.getElementById("gameScreen").style.display = "none";
-            document.getElementById("startScreen").style.display = "block";
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("startScreen").style.display = "block";
+
+    const startScreen = document.getElementById("startScreen");
+
+    startScreen.classList.remove("show");
+    void startScreen.offsetWidth;
+    startScreen.classList.add("show");
         }
+
         
         let timer = null;
 
