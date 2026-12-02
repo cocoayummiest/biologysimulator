@@ -24,6 +24,15 @@
             opacity: 0;
             transition: opacity 1.5s ease;
         }
+        #startButton {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: white;
+            background-color: #3366cc;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
 
         #startScreen.show {
             opacity: 1;
@@ -102,7 +111,7 @@
 <body>
     <div id="startScreen">
         <h1>排球课模拟器</h1>
-        <button onclick="startGame()">开始游戏</button>
+        <button id="startButton" onclick="startGame()">开始游戏</button>
     </div>
 
     <div id="gameScreen">
@@ -141,15 +150,18 @@
         }
         
          function backToStart() {
-    document.getElementById("gameScreen").style.display = "none";
-    document.getElementById("startScreen").style.display = "block";
+            document.getElementById("gameScreen").style.display = "none";
 
-    const startScreen = document.getElementById("startScreen");
+            const startScreen = document.getElementById("startScreen");
+            startScreen.style.display = "flex";
 
-    startScreen.classList.remove("show");
-    void startScreen.offsetWidth;
-    startScreen.classList.add("show");
+            startScreen.classList.remove("show");
+
+            requestAnimationFrame(function () {
+                startScreen.classList.add("show");
+            });
         }
+
 
         
         let timer = null;
