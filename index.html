@@ -127,7 +127,9 @@
 
     <script>
         window.onload = function () {
-            document.getElementById("startScreen").classList.add("show");
+            const start = document.getElementById("startScreen");
+            start.style.display = "block";
+            start.classList.add("show");
         };
 
         function startGame() {
@@ -149,19 +151,17 @@
             }
         }
         
-         function backToStart() {
+        function backToStart() {
             document.getElementById("gameScreen").style.display = "none";
 
-            const startScreen = document.getElementById("startScreen");
-            startScreen.style.display = "flex";
+            const start = document.getElementById("startScreen");
+            start.style.display = "block";
 
-            startScreen.classList.remove("show");
+            void start.offsetWidth;
 
-            requestAnimationFrame(function () {
-                startScreen.classList.add("show");
-            });
+            start.classList.remove("show");
+            start.classList.add("show");
         }
-
 
         
         let timer = null;
