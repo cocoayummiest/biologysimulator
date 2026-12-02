@@ -4,9 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>我的网页</title>
+    <title>排球课模拟器</title>
     
     <style>
+         body {
+            margin: 0;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+
+        #startScreen {
+            height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        #startScreen.show {
+            opacity: 1;
+        }
+
+        h1 {
+            color: #3366cc;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            color: white;
+            background-color: #3366cc;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #gameScreen {
+            display: none;
+        }
         #box {
             position: fixed;
             top: 20px;
@@ -29,16 +68,30 @@
     
 </head>
 <body>
-    <div id="hello"></div>
-    <h1>你好，欢迎来到我的网页</h1>
-    <p>这是网页中的一段文字。</p >
+    <div id="startScreen">
+        <h1>排球课模拟器</h1>
+        <button onclick="startGame()">开始游戏</button>
+    </div>
 
-    <button onclick="sayhello()">打招呼</button>
-    <button onclick="showBox()">打开提示</button>
+    <div id="gameScreen">
+        <h2>游戏开始了！</h2>
+        <p>这里是游戏内容。</p >
+        <button onclick="sayhello()">打招呼</button>
+        <button onclick="showBox()">召唤老王</button>
+    </div>
 
-    <div id="box" onclick="hideBox()">哈哈，这里变成大老王模拟器了。。</div>
+    <div id="box" onclick="hideBox()">骗你的，这里没有老王</div>
 
     <script>
+        window.onload = function () {
+            document.getElementById("startScreen").classList.add("show");
+        };
+
+        function startGame() {
+            document.getElementById("startScreen").style.display = "none";
+            document.getElementById("gameScreen").style.display = "block";
+        }
+        
         let clickCount=0
         
         function sayhello(){
@@ -49,7 +102,7 @@
                 "你好！哈哈。"
             }else{
             document.getElementById("hello").textContent = 
-                "你好！哈哈哈。"
+                "你好！哈哈哈哈。"
             }
         }
         
