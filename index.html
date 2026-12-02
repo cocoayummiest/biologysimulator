@@ -33,7 +33,11 @@
             color: #3366cc;
         }
 
-        button {
+        #hahaButton {
+            position: fixed;
+            bottom: 36px;
+            right: 16px;
+
             padding: 12px 24px;
             font-size: 18px;
             color: white;
@@ -42,6 +46,20 @@
             border-radius: 8px;
             cursor: pointer;
         }
+         #showButton {
+            position: fixed;
+            bottom: 36px;
+            right: 48px;
+             
+            padding: 12px 24px;
+            font-size: 18px;
+            color: white;
+            background-color: #3366cc;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
 
         #gameScreen {
             display: none;
@@ -64,6 +82,20 @@
         #box.show {
             right: 20px;
         }
+        
+         #backButton {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+
+            padding: 10px 16px;
+            font-size: 16px;
+            color: white;
+            background-color: #3366cc;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
     </style>
     
 </head>
@@ -76,8 +108,10 @@
     <div id="gameScreen">
         <h2>游戏开始了！</h2>
         <p>这里是游戏内容。</p >
-        <button onclick="sayhello()">打招呼</button>
-        <button onclick="showBox()">召唤老王</button>
+        <div id="hello"></div>
+        <button id="hahaButton" onclick="sayhello()">打招呼</button>
+        <button id="showButton" onclick="showBox()">召唤老王</button>
+        <button id="backButton" onclick="backToStart()">返回标题</button>
     </div>
 
     <div id="box" onclick="hideBox()">骗你的，这里没有老王</div>
@@ -104,6 +138,11 @@
             document.getElementById("hello").textContent = 
                 "你好！哈哈哈哈。"
             }
+        }
+        
+         function backToStart() {
+            document.getElementById("gameScreen").style.display = "none";
+            document.getElementById("startScreen").style.display = "block";
         }
         
         let timer = null;
